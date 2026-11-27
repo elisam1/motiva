@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #141414;
+  --color-lime-electric: #D0FF24;
+  --color-papyrus: #F2EBDD;
+  --color-coral-signal: #FF6848;
+  --color-ultraviolet: #6548F5;
+  --color-earth-gold: #C7A56B;
+  --color-deep-jade: #547B70;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F2EBDD;
+    color: #141414;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: rgba(208, 255, 36, 0.35);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle archival paper grain texture using inline SVG data filter */
+.motiva-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Subtle geometric halftone grid texture */
+.motiva-halftone {
+  background-image: radial-gradient(rgba(20, 20, 20, 0.14) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.motiva-halftone-light {
+  background-image: radial-gradient(rgba(242, 235, 221, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Hide scrollbars cleanly on touch-scrollable category rails */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe area bottom padding for notched mobile devices */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

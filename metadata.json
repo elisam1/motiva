@@ -1,0 +1,8 @@
+{
+  "name": "MOTIVA — Creative Opportunity & Intelligence Ecosystem",
+  "description": "An AI-powered creative opportunity and development ecosystem helping emerging African and global creators discover verified opportunities, decode eligibility, and activate their next move.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
